@@ -4,6 +4,7 @@
 //  who  : gov(지자체·공공기관) / corp(기업) / agency(기획사·제작사)
 //  what : festival(축제) / show(공연·콘서트) / ceremony(기념식·공식행사) / corp(기업행사)
 //  hero : true 면 메인 슬라이더에 노출 (최대 6개 권장)
+//  hook : 카드에 크게 보이는 한 줄 카피
 //  role : 본인 커리어 기록에 적힌 표현 그대로 사용
 //  표기 규칙: 화면에 보이는 문자열에 em-dash(—) 금지. 역할 구분은 쉼표.
 // ============================================================
@@ -24,6 +25,7 @@ window.SITE = {
 window.PROJECTS = [
   {
     id: "yeongcheon-2025",
+    hook: "흩어진 행사 여럿, 큐시트는 한 장.",
     year: 2025, month: "10",
     title: "2025 영천 통합축제",
     client: "영천시",
@@ -37,6 +39,7 @@ window.PROJECTS = [
   },
   {
     id: "yeongdong-2025",
+    hook: "하루가 아니라 한 달을 버티는 무대.",
     year: 2025, month: "09",
     title: "2025 영동세계국악엑스포 실내공연장",
     client: "영동세계국악엑스포 조직위원회",
@@ -50,6 +53,7 @@ window.PROJECTS = [
   },
   {
     id: "powerful-2025",
+    hook: "축제장은 짓지 않았습니다. 도로를 빌렸습니다.",
     year: 2025, month: "05",
     title: "2025 파워풀대구 페스티벌",
     client: "대구광역시",
@@ -63,6 +67,7 @@ window.PROJECTS = [
   },
   {
     id: "wonik-2024",
+    hook: "커팅 한 장면을 위해 설계한 하루.",
     year: 2024, month: "03",
     title: "원익큐엔씨 구미5산단 신공장 준공식",
     client: "원익큐엔씨",
@@ -76,6 +81,7 @@ window.PROJECTS = [
   },
   {
     id: "parkmusic-2023",
+    hook: "제안서의 그림 그대로, 강변에.",
     year: 2023, month: "10",
     title: "2023 달성 파크뮤직 콘서트",
     client: "달성군",
@@ -89,6 +95,7 @@ window.PROJECTS = [
   },
   {
     id: "piano-2023",
+    hook: "기획서엔 한 줄, 현장엔 피아노 100대.",
     year: 2023, month: "09",
     title: "2023 달성 100대 피아노",
     client: "달성군, 달성문화재단",
@@ -102,6 +109,7 @@ window.PROJECTS = [
   },
   {
     id: "firework-2019",
+    hook: "관객은 하늘을 보고, 감독은 땅을 봅니다.",
     year: 2019, month: "05",
     title: "2019 포항국제불빛축제",
     client: "포항시",
@@ -115,6 +123,7 @@ window.PROJECTS = [
   },
   {
     id: "sports-2023",
+    hook: "되돌릴 수 없는 식순을, 한 번에.",
     year: 2023, month: "04",
     title: "제61회 경북도민체육대회 개회식",
     client: "경상북도, 김천시",
@@ -128,6 +137,7 @@ window.PROJECTS = [
   },
   {
     id: "drive-2020",
+    hook: "객석이 막힌 해, 주차장을 객석으로.",
     year: 2020, month: "07",
     title: "자동차극장형 공연 힘내라 대구 콘서트",
     client: "대구광역시",
