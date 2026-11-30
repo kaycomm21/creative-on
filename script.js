@@ -21,9 +21,10 @@
     burger.setAttribute("aria-expanded", open);
     document.body.classList.toggle("is-locked", open);
   });
-  $$("#navMenu a").forEach((a) => a.addEventListener("click", () => {
-    nav.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); document.body.classList.remove("is-locked");
-  }));
+  const closeMenu = () => { nav.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); document.body.classList.remove("is-locked"); };
+  $$("#navMenu a").forEach((a) => a.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) closeMenu(); });
+  addEventListener("resize", () => { if (innerWidth > 900 && nav.classList.contains("is-open")) closeMenu(); });
   const clock = $("#clock");
   const tickClock = () => { const d = new Date(); clock.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; };
   tickClock(); setInterval(tickClock, 1000);
