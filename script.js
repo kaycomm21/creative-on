@@ -89,11 +89,11 @@
       a.innerHTML = `
         <figure class="case__media"><img src="${THUMB(p.cover)}" srcset="${THUMB(p.cover)} 760w, ${IMG(p.cover)} 2000w" sizes="(max-width: 860px) 100vw, 66vw" alt="${esc(p.title)} 현장 사진" loading="lazy" decoding="async"></figure>
         <div class="case__body">
-          <span class="case__no"><b>CUE ${pad(i + 1)}</b> / ${p.year}</span>
+          <span class="case__no"><b>CUE ${pad(i + 1)}</b> / ${p.year} · ${esc(p.client)}</span>
           <h3 class="case__hook">${esc(p.hook || p.title)}</h3>
           <p class="case__title">${esc(p.title)}</p>
-          <p class="case__meta">${esc(p.client)} · ${esc(p.role)}</p>
-          <span class="case__go">현장 들여다보기 <i aria-hidden="true">→</i></span>
+          <p class="case__meta">${esc(p.role)}</p>
+          <span class="case__go">자세히 보기 <i aria-hidden="true">→</i></span>
         </div>`;
       casesEl.appendChild(a); seen.observe(a);
     });
@@ -102,6 +102,12 @@
   $$("#chips button").forEach((b) => b.addEventListener("click", () => {
     what = b.dataset.what; $$("#chips button").forEach((x) => x.classList.toggle("is-on", x === b)); renderCases();
   }));
+
+  /* ---------- 함께한 발주처 띠 (projects.js의 client에서 자동 생성) ---------- */
+  const clients = [...new Set(P.flatMap((p) => p.client.split(",").map((c) => c.trim())))];
+  const one = clients.map((c, k) => `<span${k % 2 ? ' class="o"' : ""}>${esc(c)}</span><i></i>`).join("");
+  $("#clientTrack").innerHTML = one + one;
+  $("#clientList").textContent = "함께한 발주처: " + clients.join(", ");
 
   /* ---------- archive / career / about ---------- */
   const byYear = {};
@@ -238,7 +244,7 @@
       try {
         const r = await fetch(S.form_endpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } });
         if (!r.ok) throw new Error(r.status);
-        status.textContent = "큐 받았습니다. 영업일 하루 안에 답합니다."; status.className = "form__status is-ok"; form.reset();
+        status.textContent = "잘 받았습니다. 영업일 하루 안에 답장 드립니다."; status.className = "form__status is-ok"; form.reset();
       } catch (_) { status.textContent = "전송이 안 됐습니다. 위 이메일로 직접 보내 주세요."; status.className = "form__status is-err"; }
     } else {
       const body = [...fd.entries()].map(([k, v]) => `${k}: ${v}`).join("\n");
